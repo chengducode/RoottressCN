@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/* ========================
+   全局样式
+   ======================== */
+:root {
+  --bg-dark: #0a0a0f;
+  --bg-board: #111118;
+  --bg-phone: #f5f5f7;
+  --accent: #ff2d55;
+  --accent-glow: rgba(255, 45, 85, 0.3);
+  --weibo-orange: #ff8200;
+  --redbook-red: #ff2442;
+  --douyin-dark: #161823;
+  --qcc-blue: #1677ff;
+  --xianyu-yellow: #ffe000;
+  --text-primary: #e8e8ed;
+  --text-secondary: #8e8e93;
+  --node-border: #2c2c3a;
+  --node-solved: #30d158;
+  --node-active: #ff9f0a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+
+#app {
+  height: 100vh;
+  width: 100vw;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 2px;
+}
+
+/* ========================
+   通知动画
+   ======================== */
+.notification-enter-active {
+  animation: slideIn 0.3s ease-out;
+}
+.notification-leave-active {
+  animation: slideOut 0.3s ease-in;
+}
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideOut {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+
+/* ========================
+   线索高亮样式
+   ======================== */
+.clue-highlight {
+  background: linear-gradient(135deg, rgba(255,45,85,0.15), rgba(255,159,10,0.15));
+  border-left: 3px solid var(--accent);
+  padding-left: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-radius: 0 6px 6px 0;
+}
+.clue-highlight:hover {
+  background: linear-gradient(135deg, rgba(255,45,85,0.25), rgba(255,159,10,0.25));
+}
+
+.clue-found {
+  border-left-color: var(--node-solved);
+  background: linear-gradient(135deg, rgba(48,209,88,0.1), rgba(48,209,88,0.05));
+}
+
+/* ========================
+   赛博故障效果
+   ======================== */
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+.glitch-text {
+  animation: glitch 0.3s infinite;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
